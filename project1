@@ -1,0 +1,55 @@
+#project1 
+#nama : dwi indah revalina 
+#kelas : SI A
+#NIM :05301425011
+
+#membuat file kosong
+touch report1.pdf
+touch data2.xlsx
+touch pdf_minggu_lalu.txt
+https://drive.google.com/drive/folders/1CMqcIOZKfpBCFQ7njnCXOuPXI1fDnDED
+
+#membuat folder struktur server dengan departemen berbeda : marketing, engineering, hr.Masing-masing punya dua folder: documents, archives
+mkdir -p server/marketing/documents server/marketing/archives
+mkdir -p server/engineering/documents server/engineering/archives
+mkdir -p server/hr/documents server/hr/archives
+https://drive.google.com/drive/folders/1trHme8J3BgWHyKZvcDzFtyV1lXPDsn-n
+
+#memindahkan dua file:
+File	Dipindah ke folder
+mv report1.pdf server/marketing/documents/
+mv data2.xlsx server/engineering/documents/
+https://drive.google.com/drive/folders/1EcqP_f9vbBQNRpB3jefJUkDhnb38vkyP
+
+#menggandakan file
+cp server/marketing/documents/report1.pdf server/marketing/archives/
+cp server/engineering/documents/data2.xlsx server/engineering/archives/
+https://drive.google.com/drive/folders/12yHrYA65mVEspucYtMlriep6tstc_3_N
+
+#membuat group baru
+sudo groupadd merketing 
+sudo groupadd engineering 
+sudo groupadd hr 
+https://drive.google.com/drive/folders/1-e2sRXsEKOJPP5_khO7o3VTmS9wKDWv0
+https://drive.google.com/drive/folders/1EWawUVW5V6VFom5N0PQmIKQXzHMTVfh9
+https://drive.google.com/drive/folders/14OFuac0UMjobByWh7ZDDE7oBWkO1ouBs
+
+#mengatur hak kepemilikan group untuk tiga folder berbeda:
+sudo chown -r :marketing server/marketing
+sudo chown -r :engineering server/engineering
+sudo chown -r :hr server/hr
+https://drive.google.com/drive/folders/1bytuU_nkj3LDh9Lz_WSe5JtgYJw2aQ0n
+
+#bikin folder hanya bisa diakses penuh oleh pemilik & grup
+sudo chmod -r 770 server/marketing
+sudo chmod -r 770 server/engineering
+sudo chmod -r 770 server/hr
+https://drive.google.com/drive/folders/1oag7poFhTpOJcA012aqQzYHzXnLzdSE4
+
+#mencari file PDF di folder server yang terakhir diedit kurang dari 7 hari disimpan ke file pdf_minggu_lalu.txt.
+find server -name "*.pdf"
+find server -name "*.pdf" -mtime -7
+find server -name "*.pdf" -mtime -7 > pdf_minggu_lalu.txt
+https://drive.google.com/drive/folders/1t-e4Uf3zOvr_LfYoQ1kV17E94Q__1tA-
+https://drive.google.com/drive/folders/1Kox84FrJLzoI7vRaSep4O3CdDJNsfawk
+https://drive.google.com/drive/folders/1oIm4AAskI1ULS2p7uYqyJV3vP6ejSjNH
